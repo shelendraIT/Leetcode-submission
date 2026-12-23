@@ -1,26 +1,21 @@
 class Solution {
 public:
     vector<int> intersect(vector<int>& nums1, vector<int>& nums2) {
+            // approach : hashing approach
+        int freqArr[1001] = {0};
 
-        // approach : Sorting + Two Pointers:
-        sort(nums1.begin(), nums1.end());
-        sort(nums2.begin(), nums2.end());
-
-        int i = 0, j = 0;
-        int n1 = nums1.size();
-        int n2 = nums2.size();
+        // Calculate frequency of nums1
+        for (int num : nums1) {
+            freqArr[num]++;
+        }
 
         vector<int> ans;
 
-        while (i < n1 && j < n2) {
-            if (nums1[i] < nums2[j]) {
-                i++;
-            } else if (nums1[i] > nums2[j]) {
-                j++;
-            } else {
-                ans.push_back(nums1[i]);
-                i++;
-                j++;
+        // Find common elements
+        for (int num : nums2) {
+            if (freqArr[num] > 0) {
+                ans.push_back(num);
+                freqArr[num]--;
             }
         }
 
