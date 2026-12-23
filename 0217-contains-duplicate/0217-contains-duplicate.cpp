@@ -1,17 +1,20 @@
 class Solution {
 public:
     bool containsDuplicate(vector<int>& nums) {
-        // Sorting + Two Pointers
-        //- Time:(O(nlog n))
-        // Auxiliary space: Depends on sorting implementation.
-        sort(nums.begin(), nums.end());
-        for (int i = 1; i < nums.size(); i++) {
 
-            if (nums[i] == nums[i -1]) {
-                return true;
-            }
+            //1. Traverse the array.
+            // 2. Check whether the current element already exists in the set.
+            // 3. If it exists, return true.
+            // 4. Otherwise, insert it into the set.
+            // 5. If traversal finishes, return false
+
+       unordered_set<int> st;
+       for(int i = 0; i<nums.size(); i++){
+        if(st.find(nums[i]) != st.end()){
+            return true;
         }
-
-        return false;
+        st.insert(nums[i]);
+       }
+       return false;
     }
 };
